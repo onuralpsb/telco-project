@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  oracledb:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: telco-oracle-xe
+    environment:
+      - ORACLE_PASSWORD=telco_password
+      - APP_USER=telco_user
+      - APP_USER_PASSWORD=telco_password
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:
