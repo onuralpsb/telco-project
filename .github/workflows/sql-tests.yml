@@ -1,0 +1,31 @@
+name: SQL tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the sample data is reproducible
+        run: |
+          python3 scripts/generate_sample_data.py
+          git diff --exit-code sql/
+      - name: Start Oracle and load the data
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait --wait-timeout 900
+      - name: Run the analysis queries
+        run: ./scripts/run_sql.sh queries/telco_analysis.sql
+      - name: Check the results
+        run: ./scripts/run_sql.sh tests/check_results.sql
+      - name: Show the database log on failure
+        if: failure()
+        run: docker compose logs --tail 200
