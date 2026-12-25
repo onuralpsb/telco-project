@@ -1,0 +1,3 @@
+# Show this as an SQL project on GitHub, and keep Unix line endings for scripts run in the container.
+*.sql  text eol=lf linguist-language=PLSQL linguist-detectable
+*.sh   text eol=lf
